@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitepress'
-import sidebar152 from './sidebar-v1.52.json' with { type: 'json' }
+import sidebar153 from './sidebar-v1.53.json' with { type: 'json' }
 import sidebar151 from './sidebar-v1.51.json' with { type: 'json' }
 import sidebar150 from './sidebar-v1.50.json' with { type: 'json' }
 
@@ -11,7 +11,7 @@ const base = process.env.DOCS_BASE || '/'
 // local-search index, so search only covers the version being read.
 // Latest version lives at the root; older ones under /v<version>/.
 const versions = [
-  { text: 'V1.52 (latest)', link: '/' },
+  { text: 'V1.53 (latest, = V1.52 API)', link: '/' },
   { text: 'V1.51', link: '/v1.51/' },
   { text: 'V1.50', link: '/v1.50/' },
 ]
@@ -79,11 +79,11 @@ const v152 = {
     { text: 'Hooks', link: '/api/hooks' },
     { text: 'BooLua', link: '/boolua/' },
     { text: "What's new", link: '/whats-new' },
-    versionMenu('V1.52'),
+    versionMenu('V1.53'),
   ],
   sidebar: {
     '/': [
-      ...sidebar152,
+      ...sidebar153,
       {
         text: 'BooLua (modded)',
         collapsed: false,
@@ -97,7 +97,7 @@ const v152 = {
     ],
   },
   footer: {
-    message: 'Text from the API reference embedded in libregrowtopia.so (V1.52).',
+    message: 'Text from the API reference embedded in libregrowtopia.so (V1.53).',
     copyright: 'Unofficial community documentation.',
   },
 }
@@ -143,7 +143,7 @@ export default defineConfig({
   // theme's own scoped rule (.VPNavBarTranslations[data-v-..]{display:flex} at >=1280px) is more specific.
   head: [['style', {}, '.VPNavBarTranslations,.VPNavScreenTranslations{display:none!important}']],
   locales: {
-    root: { label: 'V1.52', lang: 'en-US', title: 'CGT V1.52 Lua API', themeConfig: v152 },
+    root: { label: 'V1.53', lang: 'en-US', title: 'CGT V1.53 Lua API', themeConfig: v152 },
     'v1.51': { label: 'V1.51', lang: 'en-US', link: '/v1.51/', title: 'CGT V1.51 Lua API', themeConfig: v151 },
     'v1.50': { label: 'V1.50', lang: 'en-US', link: '/v1.50/', title: 'CGT V1.50 Lua API', themeConfig: v150 },
   },

@@ -1,8 +1,24 @@
-# What's new in V1.52
+# What's new in V1.53
+
+The Lua API in **V1.53 is identical to V1.52**: the API reference embedded in both binaries has the same 195 entries, with nothing added, changed or removed. These pages apply to V1.52 as well.
+
+## Added (0)
+
+- None
+
+## Changed (0)
+
+- None
+
+## Removed (0)
+
+- None
+
+## Earlier: V1.51 → V1.52
 
 Changes to the Lua API since **V1.51**, from diffing the API reference embedded in both binaries. The V1.51 docs stay available under [V1.51](/v1.51/).
 
-## Added (10)
+### Added (10)
 
 - `Render.Submit(shapes [, layer='overlay' [, sampleTimeMS [, viewGeneration]]])` - Atomically replace this script's drawings with one validated batch and one publication lock.
 - `Client.GetView()` - Read the latest camera/world viewport snapshot without acquiring the game lock.
@@ -15,7 +31,7 @@ Changes to the Lua API since **V1.51**, from diffing the API reference embedded 
 - `UI.BeginTabItem(id, properties={})` - Declares a retained tab and opens its content scope.
 - `UI.EndTabItem()` - Closes a retained tab-content declaration scope.
 
-## Changed (6)
+### Changed (6)
 
 ### GetTile
 
@@ -104,6 +120,6 @@ Sleep(-1)
 - V1.51: Control ID, event (click/change/close), edited value (string or number; boolean is 0/1).
 - V1.52: Control ID, event (click/change/close/select), edited value (string or number; boolean is 0/1). Tab activation uses select with value=1.
 
-## Removed (0)
+### Removed (0)
 
 - None

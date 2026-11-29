@@ -98,7 +98,7 @@ end
 ```
 
 ::: tip
-The background thread advances while the **main script calls `Sleep`**, and stops when the host script ends — so keep a `Sleep`-driven loop alive for as long as the background work should run. Call `RunThread` from the top level, not from inside another `RunThread` callback. See the [`RunThread` reference](/boolua/functions#runthread) for the full contract.
+The background thread advances while the **main script calls `Sleep`**, and stops when the host script ends — so keep a `Sleep`-driven loop alive for as long as the background work should run. It can also be started from inside a hook or another `RunThread` callback. See the [`RunThread` reference](/boolua/functions#runthread) for the full contract.
 :::
 
 ## Run an encrypted script (load)

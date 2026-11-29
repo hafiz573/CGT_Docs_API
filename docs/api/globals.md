@@ -1,6 +1,6 @@
 # Global functions
 
-> Text taken verbatim from the API reference embedded in the game binary (`libregrowtopia.so`, CreativeGrowtopia **V1.52**).
+> Text taken verbatim from the API reference embedded in the game binary (`libregrowtopia.so`, CreativeGrowtopia **V1.53**).
 
 The 33 functions registered directly in the script global table, grouped as in the game's own reference.
 

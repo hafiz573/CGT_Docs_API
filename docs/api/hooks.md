@@ -1,6 +1,6 @@
 # Hook events
 
-> Text taken verbatim from the API reference embedded in the game binary (`libregrowtopia.so`, CreativeGrowtopia **V1.52**).
+> Text taken verbatim from the API reference embedded in the game binary (`libregrowtopia.so`, CreativeGrowtopia **V1.53**).
 
 Event names for [`AddHook`](/api/globals#addhook) and `Script.On`. The signature is the callback's.
 

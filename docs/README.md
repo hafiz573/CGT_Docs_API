@@ -4,7 +4,7 @@ VitePress documentation for the CreativeGrowtopia Lua scripting API, one section
 
 | Version | URL | Source |
 |---------|-----|--------|
-| V1.52 (latest) | `/` | Verbatim from the API reference table embedded in `libregrowtopia.so`, plus BooLua |
+| V1.53 (latest, API = V1.52) | `/` | Verbatim from the API reference table embedded in `libregrowtopia.so`, plus BooLua |
 | V1.51 | `/v1.51/` | Same, frozen (incl. its BooLua pages) |
 | V1.50 | `/v1.50/` | Reverse-engineered signatures + a live `_G` dump (descriptions inferred), plus BooLua |
 
@@ -25,9 +25,9 @@ npm run docs:build    # static build into .vitepress/dist
 Latest version (root), from the doc table embedded in the binary:
 
 ```bash
-python -I -c "import zipfile;open('re/ori_V1.52.so','wb').write(zipfile.ZipFile('CreativeGrowtopia-V1.52-CPS.apk').read('lib/arm64-v8a/libregrowtopia.so'))"
-python -I re/extract_doctable.py re/ori_V1.52.so re/doctable_V1.52.json
-python -I re/gen_docs_doctable.py 1.52 1.51     # version, previous version (for "What's new")
+python -I -c "import zipfile;open('re/ori_V1.53.so','wb').write(zipfile.ZipFile('CreativeGrowtopia-V1.53-CPS.apk').read('lib/arm64-v8a/libregrowtopia.so'))"
+python -I re/extract_doctable.py re/ori_V1.53.so re/doctable_V1.53.json
+python -I re/gen_docs_doctable.py 1.53 1.52     # version, previous version (for "What's new")
 ```
 
 `docs/boolua/` (BooLua = the mydll-patched build) is hand-written from the mydll source; the generator

@@ -2,9 +2,9 @@
 layout: home
 
 hero:
-  name: CGT V1.52
+  name: CGT V1.53
   text: Lua API Reference
-  tagline: The CreativeGrowtopia V1.52 scripting API, taken from the reference built into the game itself.
+  tagline: The CreativeGrowtopia V1.53 scripting API, taken from the reference built into the game itself.
   actions:
     - theme: brand
       text: Get started
@@ -18,7 +18,7 @@ hero:
 
 features:
   - title: From the game's own reference
-    details: Signatures, parameters, return values, notes and examples come verbatim from the API table embedded in libregrowtopia.so V1.52.
+    details: Signatures, parameters, return values, notes and examples come verbatim from the API table embedded in libregrowtopia.so V1.53.
   - title: 33 globals + 7 namespaces
     details: Client, Entities, Input, Proton, Render, Script, UI - plus 15 hook events and the Lua standard library.
   - title: Older versions
