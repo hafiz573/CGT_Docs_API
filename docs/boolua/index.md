@@ -1,9 +1,13 @@
 # BooLua (modded build)
 
-**BooLua** is the **mydll-patched** CreativeGrowtopia V1.53 build. It exposes the **entire [native V1.53 API](/api/globals)** *plus* the extra functions on these pages, and changes the behaviour of a few native ones.
+**BooLua** is the **mydll-patched** CreativeGrowtopia V1.55 build. It exposes the **entire [native V1.55 API](/api/globals)** *plus* the extra functions on these pages, and changes the behaviour of a few native ones.
 
 ::: tip Two builds, one site
-The **API** and **Hooks** pages describe the stock V1.53 game. The **BooLua** pages cover everything the loader adds or changes. Everything native also works in BooLua.
+The **API** and **Hooks** pages describe the stock V1.55 game. The **BooLua** pages cover everything the loader adds or changes. Everything native also works in BooLua.
+:::
+
+::: info Android is still on V1.54
+BooLua for V1.55 is **PC only** for now. The Android build is based on V1.54: use the [V1.54 docs](/v1.54/boolua/) for it, the functions new in V1.55 do not exist there.
 :::
 
 ## Lua additions
@@ -22,7 +26,8 @@ The **API** and **Hooks** pages describe the stock V1.53 game. The **BooLua** pa
 Other changes:
 
 - **`/wp <world>`** in chat is sent as `/warp <WORLD>`.
-- The intro gets BooLua's own **Skip** button and splash; the game's built-in "Skip Intro >>" button is removed.
+- The intro gets BooLua's own **Skip** button and splash.
+- **PC, alt sessions**: V1.55 can run several accounts in one client. Packets sent by a script go out on the session that script runs in.
 - **PC**: **F2** opens/closes the Dev Menu, **F3** toggles Anti Portal (game window focused).
 
 ## Platforms

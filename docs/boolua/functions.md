@@ -1,6 +1,6 @@
 # Added functions
 
-Functions the **mydll** loader registers into the script environment, on top of the [native V1.53 API](/api/globals). Derived from the loader source, so parameter names and semantics are exact.
+Functions the **mydll** loader registers into the script environment, on top of the [native V1.55 API](/api/globals). Derived from the loader source, so parameter names and semantics are exact.
 
 ## _SetFly
 
@@ -195,7 +195,7 @@ Returns the currently active (possibly overridden) protocol number.
 _ResetVersion()
 ```
 
-Restores the client's original version/protocol defaults (`-4.47` / `71` on V1.53).
+Restores the client's original version/protocol defaults (`-4.46` / `71` on V1.54, the latest Android build).
 
 <small>Availability: **Android**.</small>
 
@@ -205,7 +205,7 @@ Restores the client's original version/protocol defaults (`-4.47` / `71` on V1.5
 MakeRequest(url, ...)
 ```
 
-HTTP request with two call forms. Stock V1.53 already has a [native `MakeRequest`](/api/globals#makerequest) (the game-native form below); BooLua adds the legacy form on top - see [Overrides](/boolua/overrides#makerequest).
+HTTP request with two call forms. Stock V1.55 already has a [native `MakeRequest`](/api/globals#makerequest) (the game-native form below); BooLua adds the legacy form on top - see [Overrides](/boolua/overrides#makerequest).
 
 <small>Availability: **PC + Android**.</small>
 
@@ -225,7 +225,7 @@ MakeRequest(url [, method [, headers [, content [, timeout]]]])
 MakeRequest(url, body [, method [, contentType]])
 ```
 
-Return value: on **PC** the game-native form (including `MakeRequest(url)` alone) runs the game's own function and returns its response table (`status`, `error`, `content`, ...). The legacy form, and both forms on **Android**, are fire-and-forget (no return value); in that BooLua binding the headers table is not parsed and Content-Type defaults to `application/json`. On **Android** only `http://` and `https://` URLs are sent.
+Return value: the game-native form returns the response table (`status`, `error`, `method`, `content`, `errorMessage`) and waits for the reply. On **PC** it runs the game's own function (including `MakeRequest(url)` alone); on **Android** BooLua's binding does the request and fills the same fields (needs a verb in arg 2 or a table in arg 3; the headers table is not parsed and Content-Type defaults to `application/json`). The legacy form is fire-and-forget on both (no return value). On **Android** only `http://` and `https://` URLs are sent.
 
 ## RunThread
 
@@ -236,7 +236,7 @@ RunThread(fn [, ...])
 Runs `fn` as a **background coroutine**, Bothax-style: the callback runs alongside the main script, and `Sleep(ms)` works **inside** it without blocking the rest of your script. Extra arguments are forwarded to `fn`.
 
 ::: info Replaces the game's RunThread
-V1.53 ships its own [`RunThread(functionOrSource [, name])`](/api/globals#runthread) (separate sandboxed state, no shared globals, no extra arguments). BooLua swaps it for this Bothax-style one on both platforms, so V1.50 scripts keep working. See [Overrides](/boolua/overrides#runthread).
+V1.55 ships its own [`RunThread(functionOrSource [, name])`](/api/globals#runthread) (separate sandboxed state, no shared globals, no extra arguments). BooLua swaps it for this Bothax-style one on both platforms, so V1.50 scripts keep working. See [Overrides](/boolua/overrides#runthread).
 :::
 
 <small>Availability: **PC + Android**.</small>

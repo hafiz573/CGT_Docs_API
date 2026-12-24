@@ -1,6 +1,6 @@
 # Overrides
 
-Native V1.53 behaviour the **mydll** patch changes. Scripts written for Bothax / BooLua V1.50 keep working unchanged.
+Native V1.55 behaviour the **mydll** patch changes. Scripts written for Bothax / BooLua V1.50 keep working unchanged.
 
 ## GetTile - `extra` field
 
@@ -50,21 +50,21 @@ Stock [`SendVariantList`](/api/globals#sendvariantlist) only accepts vectors as 
 
 ## MakeRequest
 
-Stock V1.53 registers a [native `MakeRequest`](/api/globals#makerequest) that returns a response table. BooLua changes it so the legacy Bothax/mydll form works too:
+Stock V1.55 registers a [native `MakeRequest`](/api/globals#makerequest) that returns a response table. BooLua changes it so the legacy Bothax/mydll form works too:
 
 - **PC**: the game's registration is redirected to a dispatcher. A URL alone, an HTTP verb in arg 2, or a table in arg 3 runs the game's own function (returns the response); anything else runs BooLua's fire-and-forget version (no return value).
-- **Android**: the native registration is skipped and BooLua's binding handles both forms, fire-and-forget (**no return value** - `r.status` from the native examples does not work there).
+- **Android**: the native registration is skipped and BooLua's binding handles both forms. The game-native form (verb in arg 2 or table in arg 3) waits and returns the same response table as the native one (`status`, `error`, `method`, `content`, `errorMessage`); the legacy form stays fire-and-forget.
 
 See [Added functions](/boolua/functions#makerequest).
 
 ## RunThread
 
-V1.53 has a [native `RunThread`](/api/globals#runthread): a real worker thread with its **own** sandboxed state, so it cannot see the caller's globals, cannot capture tables or functions, and ignores extra arguments. BooLua **replaces it** with the [Bothax-style `RunThread(fn, ...)`](/boolua/functions#runthread) on both platforms: the callback is a coroutine of your own script, shares its globals and tables, and receives the extra arguments.
+V1.55 has a [native `RunThread`](/api/globals#runthread): a real worker thread with its **own** sandboxed state, so it cannot see the caller's globals, cannot capture tables or functions, and ignores extra arguments. BooLua **replaces it** with the [Bothax-style `RunThread(fn, ...)`](/boolua/functions#runthread) on both platforms: the callback is a coroutine of your own script, shares its globals and tables, and receives the extra arguments.
 
 What you give up: the native task's name argument, its own entry in the Scripts tab, and running after the host script ends (BooLua threads stop with their script).
 
 ## Standard library and sandbox
 
-Stock V1.53 exposes only base + `math`/`string`/`table` and `os.time` (see [Lua standard library](/lua)). BooLua opens the rest: `io`, `os`, `coroutine`, `utf8`, plus `load`, `loadfile`, `dofile`, `getmetatable`/`setmetatable`, `rawget`/`rawset`/`rawequal`/`rawlen`, `collectgarbage` and `warn`.
+Stock V1.55 exposes only base + `math`/`string`/`table` and `os.time` (see [Lua standard library](/lua)). BooLua opens the rest: `io`, `os`, `coroutine`, `utf8`, plus `load`, `loadfile`, `dofile`, `getmetatable`/`setmetatable`, `rawget`/`rawset`/`rawequal`/`rawlen`, `collectgarbage` and `warn`.
 
 They are sandboxed (scriptguard): `os.execute` and `io.popen` are **removed**, `package` and `debug` are not opened, and `io.open`, `io.input`, `io.output`, `io.lines`, `os.remove`, `os.rename`, `loadfile` and `dofile` only reach the executor's own scripts folder. Paths outside it fail.

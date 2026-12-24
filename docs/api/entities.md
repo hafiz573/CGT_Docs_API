@@ -1,6 +1,6 @@
 # Entities
 
-> Text taken verbatim from the API reference embedded in the game binary (`libregrowtopia.so`, CreativeGrowtopia **V1.53**).
+> Text taken verbatim from the API reference embedded in the game binary (`CreativeGrowtopia.exe`, CreativeGrowtopia **V1.55**).
 
 Accessed as `Entities.<method>`. 3 methods.
 

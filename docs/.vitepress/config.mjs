@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
-import sidebar153 from './sidebar-v1.53.json' with { type: 'json' }
+import sidebar155 from './sidebar-v1.55.json' with { type: 'json' }
+import sidebar154 from './sidebar-v1.54.json' with { type: 'json' }
 import sidebar151 from './sidebar-v1.51.json' with { type: 'json' }
 import sidebar150 from './sidebar-v1.50.json' with { type: 'json' }
 
@@ -11,7 +12,8 @@ const base = process.env.DOCS_BASE || '/'
 // local-search index, so search only covers the version being read.
 // Latest version lives at the root; older ones under /v<version>/.
 const versions = [
-  { text: 'V1.53 (latest, = V1.52 API)', link: '/' },
+  { text: 'V1.55 (latest)', link: '/' },
+  { text: 'V1.54 (= V1.52, V1.53 API)', link: '/v1.54/' },
   { text: 'V1.51', link: '/v1.51/' },
   { text: 'V1.50', link: '/v1.50/' },
 ]
@@ -72,18 +74,18 @@ const v150 = {
   },
 }
 
-const v152 = {
+const v155 = {
   nav: [
     { text: 'Guide', link: '/guide/getting-started' },
     { text: 'API', link: '/api/globals' },
     { text: 'Hooks', link: '/api/hooks' },
     { text: 'BooLua', link: '/boolua/' },
     { text: "What's new", link: '/whats-new' },
-    versionMenu('V1.53'),
+    versionMenu('V1.55'),
   ],
   sidebar: {
     '/': [
-      ...sidebar153,
+      ...sidebar155,
       {
         text: 'BooLua (modded)',
         collapsed: false,
@@ -97,7 +99,37 @@ const v152 = {
     ],
   },
   footer: {
-    message: 'Text from the API reference embedded in libregrowtopia.so (V1.53).',
+    message: 'Text from the API reference embedded in CreativeGrowtopia.exe (V1.55).',
+    copyright: 'Unofficial community documentation.',
+  },
+}
+
+const v154 = {
+  nav: [
+    { text: 'Guide', link: '/v1.54/guide/getting-started' },
+    { text: 'API', link: '/v1.54/api/globals' },
+    { text: 'Hooks', link: '/v1.54/api/hooks' },
+    { text: 'BooLua', link: '/v1.54/boolua/' },
+    { text: "What's new", link: '/v1.54/whats-new' },
+    versionMenu('V1.54'),
+  ],
+  sidebar: {
+    '/v1.54/': [
+      ...sidebar154,
+      {
+        text: 'BooLua (modded)',
+        collapsed: false,
+        items: [
+          { text: 'Overview', link: '/v1.54/boolua/' },
+          { text: 'Added functions', link: '/v1.54/boolua/functions' },
+          { text: 'Overrides', link: '/v1.54/boolua/overrides' },
+          { text: 'Examples', link: '/v1.54/boolua/examples' },
+        ],
+      },
+    ],
+  },
+  footer: {
+    message: 'Text from the API reference embedded in libregrowtopia.so (V1.54).',
     copyright: 'Unofficial community documentation.',
   },
 }
@@ -143,7 +175,8 @@ export default defineConfig({
   // theme's own scoped rule (.VPNavBarTranslations[data-v-..]{display:flex} at >=1280px) is more specific.
   head: [['style', {}, '.VPNavBarTranslations,.VPNavScreenTranslations{display:none!important}']],
   locales: {
-    root: { label: 'V1.53', lang: 'en-US', title: 'CGT V1.53 Lua API', themeConfig: v152 },
+    root: { label: 'V1.55', lang: 'en-US', title: 'CGT V1.55 Lua API', themeConfig: v155 },
+    'v1.54': { label: 'V1.54', lang: 'en-US', link: '/v1.54/', title: 'CGT V1.54 Lua API', themeConfig: v154 },
     'v1.51': { label: 'V1.51', lang: 'en-US', link: '/v1.51/', title: 'CGT V1.51 Lua API', themeConfig: v151 },
     'v1.50': { label: 'V1.50', lang: 'en-US', link: '/v1.50/', title: 'CGT V1.50 Lua API', themeConfig: v150 },
   },

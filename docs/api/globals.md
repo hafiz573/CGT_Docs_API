@@ -1,8 +1,8 @@
 # Global functions
 
-> Text taken verbatim from the API reference embedded in the game binary (`libregrowtopia.so`, CreativeGrowtopia **V1.53**).
+> Text taken verbatim from the API reference embedded in the game binary (`CreativeGrowtopia.exe`, CreativeGrowtopia **V1.55**).
 
-The 33 functions registered directly in the script global table, grouped as in the game's own reference.
+The 38 functions registered directly in the script global table, grouped as in the game's own reference.
 
 ## Logging
 
@@ -728,4 +728,112 @@ assert(EditToggle('Ghost Fly', true))
 assert(EditToggle('Tile Prediction', false))
 -- EditToggle('Ghost Fly', false) -- turn it off
 -- EditToggle('Disable Credential Protection', true) returns false
+```
+
+## Cryptography
+
+### CryptString {#cryptstring}
+
+```lua
+output, error = CryptString(input, symmetricalKey)
+```
+
+Encrypt a string with XChaCha20-Poly1305, or decrypt a string previously returned by CryptString.
+
+**Parameters** - input is a binary-safe Lua string. symmetricalKey is a 32-byte key or 64 hexadecimal digits representing that key.
+
+**Returns** - Returns printable ciphertext on encryption, the original bytes on decryption, or nil and an error. Empty plaintext is supported.
+
+**Notes** - Inputs starting with cgtcrypt1: are treated as ciphertext. Encryption uses a fresh nonce. Use a securely generated random key.
+
+**Example**
+
+```lua
+local key = string.rep("a5", 32) -- example key only
+local encrypted = assert(CryptString("hello", key))
+assert(CryptString(encrypted, key) == "hello")
+```
+
+### Sha256 {#sha256}
+
+```lua
+hash = Sha256(input)
+```
+
+Compute SHA-256 twice (SHA-256d).
+
+**Parameters** - input is a binary-safe Lua string.
+
+**Returns** - Returns a 64-character lowercase hexadecimal hash.
+
+**Notes** - The second SHA-256 processes the raw 32 bytes produced by the first SHA-256.
+
+**Example**
+
+```lua
+Log(Sha256("hello"))
+```
+
+## Script data
+
+### LoadTextFile {#loadtextfile}
+
+```lua
+content, error = LoadTextFile(filename)
+```
+
+Read a text file from this script's data folder.
+
+**Parameters** - filename is a name of 1 to 128 characters. Use ASCII letters, digits, spaces, periods, underscores and hyphens. The client always appends .txt.
+
+**Returns** - Returns the file contents, or nil and an error message. An empty file returns an empty string.
+
+**Notes** - The folder is scripts/data/&lt;SHA-256 of the script filename, including .lua>/. RunThread tasks share their parent script's folder and quota. Call outside game callbacks and explicit game locks.
+
+**Example**
+
+```lua
+local content = LoadTextFile("settings")
+Log(content or "No saved settings")
+```
+
+### SaveTextFile {#savetextfile}
+
+```lua
+ok, error = SaveTextFile(filename [, content])
+```
+
+Create or replace a text file in this script's data folder. The directory is created automatically.
+
+**Parameters** - filename follows the same rules as LoadTextFile. content is a string and defaults to empty.
+
+**Returns** - Returns true on success, or false and an error message for ordinary save errors. Exceeding a storage limit aborts the script and reports the reason in Logs.
+
+**Notes** - Each script folder can store 30 files totaling up to 1 MiB. Replacing a file uses its new size. Browser builds queue the save to persistent browser storage.
+
+**Example**
+
+```lua
+assert(SaveTextFile("settings", "volume=70"))
+local content = assert(LoadTextFile("settings"))
+```
+
+### DeleteTextFile {#deletetextfile}
+
+```lua
+ok, error = DeleteTextFile(filename)
+```
+
+Delete a text file from this script's data folder and free its quota space.
+
+**Parameters** - filename follows the same rules as LoadTextFile. The client always appends .txt.
+
+**Returns** - Returns true if deleted, or false and an error message if the file is absent or cannot be deleted.
+
+**Notes** - Call outside game callbacks and explicit game locks. Browser builds queue the deletion to persistent browser storage.
+
+**Example**
+
+```lua
+assert(DeleteTextFile("settings"))
 ```

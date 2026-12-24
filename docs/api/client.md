@@ -1,6 +1,6 @@
 # Client
 
-> Text taken verbatim from the API reference embedded in the game binary (`libregrowtopia.so`, CreativeGrowtopia **V1.53**).
+> Text taken verbatim from the API reference embedded in the game binary (`CreativeGrowtopia.exe`, CreativeGrowtopia **V1.55**).
 
 Accessed as `Client.<method>`. 20 methods.
 
@@ -382,13 +382,12 @@ Plays a local game sound using the normal cache/bundled asset resolver.
 
 **Returns** - True if queued.
 
-**Notes** - Queued for the game thread; true means accepted, not completed. Keep the script alive until its command is processed. OnClientCommand('sound', originalPath, success) reports whether the backend started playback (1 or 0). Honors the game's sound setting; missing assets, muted audio or a failed backend can report 0. Does not download missing sounds or loop playback.
+**Notes** - The game thread processes accepted sounds after normal script completion. Stopping the script or exiting with an error cancels pending sounds. While the script is running, OnClientCommand('sound', originalPath, success) reports whether playback started (1 or 0). Honors the game's sound setting and uses installed assets.
 
 **Example**
 
 ```lua
 Client.PlaySound('audio/dialog_open.wav')
-Sleep(-1)
 ```
 
 ## Client.ShowDialog {#showdialog}
